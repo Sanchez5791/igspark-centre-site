@@ -437,6 +437,238 @@
       transform: scale(1.03);
     }
 
+    /* Multi-Device Web Design UI Showcase */
+    .ui-stage {
+      position: relative;
+      min-height: 360px;
+      padding: 28px 24px;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(255, 134, 28, 0.16), transparent 50%),
+        radial-gradient(circle at 82% 78%, rgba(45, 212, 191, 0.14), transparent 48%),
+        #061828;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .ui-stage__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      pointer-events: none;
+    }
+
+    .ui-browser {
+      position: relative;
+      width: 86%;
+      max-width: 420px;
+      background: #0b1f33;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 12px;
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.65);
+      transform: translate(-14px, -10px);
+      transition: transform 0.35s ease;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .flagship-card:hover .ui-browser {
+      transform: translate(-18px, -15px);
+    }
+
+    .ui-browser__bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 12px;
+      background: rgba(6, 24, 40, 0.9);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .ui-dots {
+      display: flex;
+      gap: 5px;
+    }
+
+    .ui-dots span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    .ui-dots span:first-child { background: #f87171; }
+    .ui-dots span:nth-child(2) { background: #fbbf24; }
+    .ui-dots span:nth-child(3) { background: #34d399; }
+
+    .ui-url {
+      flex: 1;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: 5px;
+      padding: 3px 8px;
+      text-align: center;
+    }
+
+    .ui-browser__body {
+      padding: 16px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .ui-hero-box {
+      background: linear-gradient(135deg, rgba(255, 134, 28, 0.14), rgba(9, 36, 58, 0.6));
+      border: 1px solid rgba(255, 134, 28, 0.28);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .ui-pill {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .ui-h {
+      font-family: var(--display);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .ui-line {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(148, 163, 184, 0.25);
+      margin-bottom: 5px;
+    }
+
+    .ui-line--short { width: 68%; }
+
+    .ui-cta-mini {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: #061828;
+      font-size: 0.68rem;
+      font-weight: 700;
+    }
+
+    .ui-flow {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .ui-flow__step {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 6px;
+      padding: 8px 6px;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      color: #cbd5e1;
+    }
+
+    .ui-phone {
+      position: absolute;
+      right: 18px;
+      bottom: 18px;
+      width: 176px;
+      background: #0d2740;
+      border: 2px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 12px 10px;
+      box-shadow: 0 18px 40px rgba(2, 6, 23, 0.78);
+      transform: translate(0, 0);
+      transition: transform 0.35s ease;
+      z-index: 2;
+    }
+
+    .flagship-card:hover .ui-phone {
+      transform: translate(4px, -6px);
+    }
+
+    .ui-phone__notch {
+      width: 44px;
+      height: 4px;
+      border-radius: 4px;
+      background: rgba(148, 163, 184, 0.35);
+      margin: 0 auto 10px;
+    }
+
+    .ui-chat-bubble {
+      background: rgba(45, 212, 191, 0.14);
+      border: 1px solid rgba(45, 212, 191, 0.32);
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 0.66rem;
+      color: #e2e8f0;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .ui-form-card {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 8px;
+      padding: 8px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .ui-input {
+      height: 18px;
+      border-radius: 4px;
+      background: rgba(6, 24, 40, 0.75);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 0.6rem;
+      color: var(--muted);
+      padding: 2px 6px;
+      display: flex;
+      align-items: center;
+    }
+
+    .ui-submit {
+      text-align: center;
+      background: var(--accent);
+      color: #061828;
+      font-size: 0.65rem;
+      font-weight: 700;
+      padding: 5px;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 640px) {
+      .ui-stage {
+        min-height: 310px;
+        padding: 22px 14px;
+      }
+      .ui-browser {
+        width: 92%;
+        transform: translate(-6px, -10px);
+      }
+      .ui-phone {
+        width: 148px;
+        right: 10px;
+        bottom: 10px;
+      }
+    }
+
     .media-badge {
       position: absolute;
       top: 16px;
@@ -843,9 +1075,40 @@
         <div class="brands-stack">
           <!-- IG Spark AI -->
           <article class="flagship-card reveal" id="brand-igspark">
-            <div class="flagship-card__media">
-              <img src="assets/igspark-ai-showcase.jpg" alt="IG Spark AI Commercial Website and Funnel Showcase" loading="lazy">
+            <div class="ui-stage" aria-label="IG Spark AI Multi-Device Web Design Showcase">
+              <div class="ui-stage__grid" aria-hidden="true"></div>
               <span class="media-badge">Concept / Demo Showcase</span>
+
+              <div class="ui-browser">
+                <div class="ui-browser__bar">
+                  <div class="ui-dots"><span></span><span></span><span></span></div>
+                  <div class="ui-url">client-clinic.demo</div>
+                </div>
+                <div class="ui-browser__body">
+                  <div class="ui-hero-box">
+                    <span class="ui-pill">Service Business Funnel</span>
+                    <div class="ui-h">Book Your Consultation in 60 Seconds</div>
+                    <div class="ui-line"></div>
+                    <div class="ui-line ui-line--short"></div>
+                    <span class="ui-cta-mini">Book Appointment →</span>
+                  </div>
+                  <div class="ui-flow">
+                    <div class="ui-flow__step">01. Visitor</div>
+                    <div class="ui-flow__step">02. 24/7 Intake</div>
+                    <div class="ui-flow__step">03. Booked</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ui-phone">
+                <div class="ui-phone__notch"></div>
+                <div class="ui-chat-bubble">Hi! Need an after-hours booking? Pick a slot below.</div>
+                <div class="ui-form-card">
+                  <div class="ui-input">Name &amp; Service</div>
+                  <div class="ui-input">Preferred Time</div>
+                  <div class="ui-submit">Confirm Booking</div>
+                </div>
+              </div>
             </div>
             <div class="flagship-card__body">
               <div>
