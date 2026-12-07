@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="SciSpark">
+  <title>SciSpark</title>
+  <rect x="0" y="0" width="64" height="64" rx="13" ry="13" fill="#EA580C"/>
+  <g transform="translate(13.6, 12.8) scale(1.6)">
+    <path d="M14 2 L4 14 L11 14 L9 22 L19 9 L12 9 L14 2 Z" fill="#FFFFFF"/>
+  </g>
+</svg>

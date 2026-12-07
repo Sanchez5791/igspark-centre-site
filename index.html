@@ -1,24 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IG Spark Centre | Digital Solutions &amp; Science Education</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>IG Spark Centre | Commercial Websites &amp; Cambridge Science Education</title>
+  <meta name="description" content="IG Spark Centre is the parent operations hub for IG Spark AI (high-converting commercial websites and 24/7 intake) and SciSpark Lab (Cambridge Year 7–9 unit-by-unit science education).">
+  <meta property="og:title" content="IG Spark Centre | Commercial Websites &amp; Cambridge Science Education">
+  <meta property="og:description" content="Parent hub for IG Spark AI and SciSpark Lab. Clean digital architecture and teacher-guided Cambridge science.">
+  <meta property="og:url" content="https://www.igsparkcentre.com/">
+  <meta property="og:site_name" content="IG Spark Centre">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://www.igsparkcentre.com/">
+  <link rel="icon" href="assets/igspark-ai-logo.png" sizes="256x256" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --ink: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --primary: #046bd2;
-      --primary-dark: #045cb4;
-      --teal: #0d9488;
-      --teal-dark: #0f766e;
-      --soft-blue: #eff6ff;
-      --soft-teal: #f0fdfa;
-      --radius: 14px;
-      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --bg: #070b14;
+      --bg-elevated: #0d1424;
+      --surface: rgba(15, 23, 42, 0.72);
+      --surface-solid: #11192c;
+      --border: rgba(148, 163, 184, 0.16);
+      --border-glow: rgba(56, 189, 248, 0.42);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-strong: #0284c7;
+      --teal: #2dd4bf;
+      --gold: #d4af37;
+      --radius: 18px;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --display: "Sora", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
     * {
@@ -32,10 +48,11 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
-      line-height: 1.6;
+      line-height: 1.65;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -44,259 +61,465 @@
       text-decoration: none;
     }
 
-    .container {
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      padding: 0 20px;
+    img {
+      display: block;
+      max-width: 100%;
     }
 
-    /* Header */
-    header {
-      position: sticky;
+    .wrap {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Sticky Glassmorphic Nav */
+    .nav {
+      position: fixed;
       top: 0;
-      z-index: 50;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(7, 11, 20, 0.78);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
-    .nav-inner {
+    .nav__in {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 70px;
-      gap: 16px;
+      height: 74px;
+      gap: 18px;
     }
 
-    .brand {
-      display: flex;
+    .nav__brand {
+      display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      font-family: var(--display);
       font-weight: 700;
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--ink);
     }
 
-    .brand-mark {
+    .nav__logo {
       width: 34px;
       height: 34px;
       border-radius: 9px;
-      background: linear-gradient(135deg, var(--primary), var(--teal));
-      color: #ffffff;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
-      font-weight: 800;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    nav {
+    .nav__links {
       display: flex;
       align-items: center;
-      gap: 24px;
-      font-size: 0.95rem;
+      gap: 28px;
+      font-size: 0.92rem;
       font-weight: 500;
       color: var(--muted);
     }
 
-    nav a:hover {
-      color: var(--primary);
+    .nav__links a {
+      transition: color 0.2s ease;
     }
 
-    .nav-cta {
-      background: var(--primary);
-      color: #ffffff !important;
-      padding: 9px 16px;
-      border-radius: 8px;
-      font-weight: 600;
-      transition: background 0.2s ease;
+    .nav__links a:hover {
+      color: var(--ink);
     }
 
-    .nav-cta:hover {
-      background: var(--primary-dark);
-    }
-
-    /* Hero */
-    .hero {
-      padding: 76px 0 64px;
-      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
-      border-bottom: 1px solid var(--border);
-      text-align: center;
-    }
-
-    .eyebrow {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--soft-blue);
-      color: var(--primary);
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 18px;
-    }
-
-    .hero h1 {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      line-height: 1.18;
-      letter-spacing: -0.03em;
-      max-width: 780px;
-      margin: 0 auto 18px;
-    }
-
-    .hero p {
-      font-size: 1.1rem;
-      color: var(--muted);
-      max-width: 660px;
-      margin: 0 auto 30px;
-    }
-
-    .hero-actions {
+    .nav__actions {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+      align-items: center;
+      gap: 12px;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
       padding: 12px 22px;
-      border-radius: 9px;
+      border-radius: 10px;
       font-weight: 600;
-      font-size: 0.98rem;
-      transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      font-size: 0.94rem;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
       cursor: pointer;
+      border: 1px solid transparent;
     }
 
     .btn:hover {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #ffffff;
+    .btn--glow {
+      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+      color: #04101d;
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.32);
     }
 
-    .btn-primary:hover {
-      background: var(--primary-dark);
+    .btn--glow:hover {
+      box-shadow: 0 0 32px rgba(56, 189, 248, 0.5);
     }
 
-    .btn-outline {
-      background: var(--surface);
+    .btn--teal {
+      background: linear-gradient(135deg, var(--teal), #0d9488);
+      color: #031512;
+      box-shadow: 0 0 22px rgba(45, 212, 191, 0.24);
+    }
+
+    .btn--ghost {
+      background: rgba(255, 255, 255, 0.04);
       color: var(--ink);
-      border: 1px solid var(--border);
+      border-color: var(--border);
     }
 
-    .btn-outline:hover {
-      border-color: var(--primary);
-      color: var(--primary);
+    .btn--ghost:hover {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .btn--sm {
+      padding: 9px 16px;
+      font-size: 0.86rem;
+    }
+
+    .nav__burger {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .nav__burger span {
+      width: 18px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 74px;
+      left: 0;
+      right: 0;
+      background: rgba(7, 11, 20, 0.97);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px 28px;
+      z-index: 99;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .mobile-drawer.is-open {
+      display: flex;
+    }
+
+    .mobile-drawer a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    }
+
+    /* Cinematic Hero */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      padding: 124px 0 84px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__bg {
+      position: absolute;
+      inset: 0;
+      background: url("assets/igspark-ai-hero-bg.jpg") center center / cover no-repeat;
+      transform: scale(1.03);
+      filter: brightness(0.32) saturate(1.1);
+      z-index: 0;
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 22% 28%, rgba(56, 189, 248, 0.18), transparent 48%),
+        radial-gradient(circle at 78% 72%, rgba(45, 212, 191, 0.14), transparent 45%),
+        linear-gradient(180deg, rgba(7, 11, 20, 0.68) 0%, rgba(7, 11, 20, 0.92) 85%, var(--bg) 100%);
+      z-index: 1;
+    }
+
+    .hero__grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+      background-size: 56px 56px;
+      mask-image: radial-gradient(circle at center, black 35%, transparent 80%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero__in {
+      position: relative;
+      z-index: 2;
+      max-width: 860px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(2.2rem, 5vw, 3.65rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 22px;
+    }
+
+    .hero__sub {
+      font-size: clamp(1.02rem, 1.8vw, 1.2rem);
+      color: #cbd5e1;
+      max-width: 680px;
+      margin-bottom: 34px;
+    }
+
+    .hero__cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 52px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      max-width: 720px;
+    }
+
+    .metric {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .metric__val {
+      font-family: var(--display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .metric__lbl {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
 
     /* Sections */
-    section {
-      padding: 68px 0;
+    .sec {
+      padding: 92px 0;
     }
 
-    .section-head {
-      text-align: center;
-      max-width: 640px;
-      margin: 0 auto 42px;
+    .sec__head {
+      max-width: 680px;
+      margin-bottom: 48px;
     }
 
-    .section-head h2 {
-      font-size: clamp(1.6rem, 3vw, 2.2rem);
-      letter-spacing: -0.02em;
+    .sec__tag {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
       margin-bottom: 10px;
+      display: block;
     }
 
-    .section-head p {
+    .sec__head h2 {
+      font-family: var(--display);
+      font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .sec__head p {
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 1.02rem;
     }
 
-    /* Dual Product Grid */
-    .products-grid {
+    /* Flagship Dual Brand Showcase */
+    .brands-stack {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 26px;
+      gap: 32px;
     }
 
-    .card {
+    .flagship-card {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
       background: var(--surface);
+      backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 32px;
-      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .flagship-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-3px);
+      box-shadow: 0 24px 60px rgba(2, 6, 23, 0.65);
+    }
+
+    .flagship-card__media {
+      position: relative;
+      min-height: 340px;
+      background: #0b1120;
+      overflow: hidden;
+    }
+
+    .flagship-card__media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .flagship-card:hover .flagship-card__media img {
+      transform: scale(1.03);
+    }
+
+    .media-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: rgba(7, 11, 20, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e2e8f0;
+      backdrop-filter: blur(8px);
+    }
+
+    .flagship-card__body {
+      padding: 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 22px;
     }
 
-    .card-tag {
-      display: inline-block;
-      font-size: 0.78rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 5px 11px;
-      border-radius: 6px;
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
       margin-bottom: 14px;
     }
 
-    .tag-b2b {
-      background: var(--soft-blue);
-      color: var(--primary);
+    .brand-lockup__icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      object-fit: contain;
     }
 
-    .tag-edu {
-      background: var(--soft-teal);
-      color: var(--teal);
+    .brand-lockup__svg {
+      height: 34px;
+      width: auto;
     }
 
-    .card h3 {
-      font-size: 1.5rem;
-      margin-bottom: 10px;
-      letter-spacing: -0.02em;
+    .brand-lockup__name {
+      font-family: var(--display);
+      font-size: 1.45rem;
+      font-weight: 700;
     }
 
-    .card p {
-      color: var(--muted);
-      margin-bottom: 16px;
+    .flagship-card__desc {
+      color: #cbd5e1;
+      font-size: 0.98rem;
+      margin-bottom: 18px;
     }
 
-    .feature-list {
+    .check-list {
       list-style: none;
       display: grid;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .feature-list li {
+    .check-list li {
       position: relative;
-      padding-left: 22px;
-      font-size: 0.95rem;
+      padding-left: 24px;
+      font-size: 0.94rem;
       color: var(--ink);
     }
 
-    .feature-list li::before {
-      content: "✓";
+    .check-list li::before {
+      content: "→";
       position: absolute;
       left: 0;
+      color: var(--accent);
       font-weight: 700;
-      color: var(--primary);
     }
 
-    .card-edu .feature-list li::before {
+    .flagship-card--edu .check-list li::before {
       color: var(--teal);
     }
 
-    .honest-note {
-      font-size: 0.84rem;
+    .boundary-note {
+      font-size: 0.82rem;
       color: var(--muted);
-      background: var(--bg);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
@@ -306,82 +529,143 @@
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      padding-top: 6px;
     }
 
-    .btn-teal {
-      background: var(--teal);
-      color: #ffffff;
-    }
-
-    .btn-teal:hover {
-      background: var(--teal-dark);
-    }
-
-    .btn-sm {
-      padding: 9px 15px;
-      font-size: 0.88rem;
-    }
-
-    /* Omnichannel Support */
-    .support-section {
-      background: var(--surface);
+    /* Founder & Agency Credibility */
+    .credibility {
+      background: var(--bg-elevated);
       border-top: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
     }
 
-    .channels-grid {
+    .cred-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .portrait-frame {
+      position: relative;
+      border-radius: var(--radius);
+      padding: 8px;
+      background: linear-gradient(145deg, rgba(212, 175, 55, 0.45), rgba(56, 189, 248, 0.18));
+      box-shadow: 0 22px 50px rgba(2, 6, 23, 0.7);
+    }
+
+    .portrait-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      object-top: top;
+      object-position: top center;
+      border-radius: 12px;
+    }
+
+    .cred-content h2 {
+      font-family: var(--display);
+      font-size: clamp(1.65rem, 3vw, 2.2rem);
+      line-height: 1.22;
+      margin-bottom: 16px;
+    }
+
+    .cred-content p {
+      color: #cbd5e1;
+      font-size: 1.02rem;
+      margin-bottom: 16px;
+    }
+
+    .pillars {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 18px;
+      gap: 14px;
+      margin-top: 24px;
     }
 
-    .channel-box {
+    .pillar {
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-      background: var(--bg);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .pillar strong {
+      display: block;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+      color: var(--ink);
+    }
+
+    .pillar span {
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    /* Omnichannel Concierge Hub */
+    .concierge-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .glass-box {
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
-    .channel-label {
-      font-size: 0.8rem;
-      font-weight: 700;
+    .glass-box:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-2px);
+    }
+
+    .glass-box__tag {
+      font-family: var(--mono);
+      font-size: 0.74rem;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--primary);
+      letter-spacing: 0.08em;
+      color: var(--accent);
     }
 
-    .channel-box h3 {
-      font-size: 1.08rem;
+    .glass-box h3 {
+      font-family: var(--display);
+      font-size: 1.12rem;
     }
 
-    .channel-box p {
+    .glass-box p {
       font-size: 0.9rem;
       color: var(--muted);
     }
 
-    .channel-link {
+    .glass-box__links {
       margin-top: auto;
-      padding-top: 6px;
-      font-size: 0.92rem;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.9rem;
       font-weight: 600;
-      color: var(--primary);
+      color: var(--accent);
     }
 
-    .channel-link:hover {
+    .glass-box__links a:hover {
       text-decoration: underline;
     }
 
-    .pending-badge {
+    .pending-pill {
       display: inline-block;
       margin-top: auto;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: #92400e;
-      background: #fef3c7;
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      color: #fde68a;
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       padding: 6px 10px;
       border-radius: 6px;
       width: fit-content;
@@ -389,147 +673,314 @@
 
     /* Footer */
     footer {
-      padding: 34px 0;
-      text-align: center;
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
 
-    .footer-note {
-      margin-top: 6px;
-      font-size: 0.82rem;
+    .footer__in {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
     }
 
-    @media (max-width: 860px) {
-      .products-grid {
+    .footer__brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footer__brand img {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .flagship-card {
         grid-template-columns: 1fr;
       }
 
-      .channels-grid {
+      .flagship-card__media {
+        min-height: 240px;
+      }
+
+      .cred-grid {
         grid-template-columns: 1fr;
       }
 
-      nav {
+      .portrait-frame {
+        max-width: 340px;
+      }
+
+      .concierge-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .nav__links,
+      .nav__actions .btn--glow {
         display: none;
+      }
+
+      .nav__burger {
+        display: inline-flex;
+      }
+
+      .metrics,
+      .pillars,
+      .concierge-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 112px 0 64px;
+      }
+
+      .sec {
+        padding: 64px 0;
+      }
+
+      .flagship-card__body {
+        padding: 24px;
       }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="brand-mark">IG</span>
+  <header class="nav">
+    <div class="wrap nav__in">
+      <a href="#top" class="nav__brand">
+        <img src="assets/igspark-ai-logo.png" alt="IG Spark Centre Logo" class="nav__logo" width="34" height="34">
         <span>IG Spark Centre</span>
       </a>
-      <nav aria-label="Primary Navigation">
-        <a href="#products">Our Brands</a>
-        <a href="#contact">Support &amp; Channels</a>
-        <a href="https://t.me/IGSparkCentreBot" target="_blank" rel="noopener noreferrer" class="nav-cta">24/7 Telegram Desk</a>
+
+      <nav class="nav__links" aria-label="Primary Navigation">
+        <a href="#brands">Our Brands</a>
+        <a href="#standards">Agency Standards</a>
+        <a href="#concierge">Concierge</a>
       </nav>
+
+      <div class="nav__actions">
+        <a href="https://t.me/IGSparkCentreBot" target="_blank" rel="noopener noreferrer" class="btn btn--glow btn--sm">24/7 Telegram Desk</a>
+        <button class="nav__burger" id="nav-burger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
+  <div class="mobile-drawer" id="mobile-drawer">
+    <a href="#brands">Our Brands</a>
+    <a href="#standards">Agency Standards</a>
+    <a href="#concierge">Concierge &amp; Support</a>
+    <a href="https://t.me/IGSparkCentreBot" target="_blank" rel="noopener noreferrer" class="btn btn--glow btn--sm" style="width:fit-content;margin-top:6px;">Open @IGSparkCentreBot</a>
+  </div>
+
   <main id="top">
     <section class="hero">
-      <div class="container">
-        <span class="eyebrow">IG Spark Centre · Official Operations Hub</span>
-        <h1>Digital Growth for Businesses &amp; Clear Science Learning for Students</h1>
-        <p>
-          IG Spark Centre operates two independent, dedicated brands: helping small and medium businesses convert visitors into booked enquiries, and guiding Cambridge Year 7–9 students to understand science unit by unit.
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+
+      <div class="wrap hero__in">
+        <span class="eyebrow"><span class="eyebrow__dot"></span>IG Spark Centre · Flagship Hub</span>
+        <h1>Parent Hub for High-Converting Commercial Websites &amp; Cambridge Science Education</h1>
+        <p class="hero__sub">
+          IG Spark Centre operates two independent, high-standard divisions: building conversion-focused websites and 24/7 enquiry systems for service businesses, and guiding Cambridge Year 7–9 students to master science unit by unit.
         </p>
-        <div class="hero-actions">
-          <a href="#products" class="btn btn-primary">Explore Both Brands</a>
-          <a href="#contact" class="btn btn-outline">Contact Support</a>
+        <div class="hero__cta">
+          <a href="#brand-igspark" class="btn btn--glow">Explore IG Spark AI</a>
+          <a href="#brand-scispark" class="btn btn--ghost">Explore SciSpark Lab</a>
+        </div>
+
+        <div class="metrics">
+          <div class="metric">
+            <div class="metric__val">2 Specialized Brands</div>
+            <div class="metric__lbl">100% Isolated Operations</div>
+          </div>
+          <div class="metric">
+            <div class="metric__val">24/7 Automated Intake</div>
+            <div class="metric__lbl">Telegram &amp; Web Routing</div>
+          </div>
+          <div class="metric">
+            <div class="metric__val">Global Coverage</div>
+            <div class="metric__lbl">SME &amp; Education Focus</div>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="products">
-      <div class="container">
-        <div class="section-head">
-          <h2>Two Focused Brands, One Reliable Standard</h2>
-          <p>Each brand serves its own audience with dedicated channels and clear boundaries.</p>
+    <section class="sec" id="brands">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <span class="sec__tag">Dual-Brand Architecture</span>
+          <h2>Two Focused Divisions, Built for Clarity</h2>
+          <p>Each brand serves a distinct audience with dedicated channels, clear deliverables, and zero overlap.</p>
         </div>
 
-        <div class="products-grid">
+        <div class="brands-stack">
           <!-- IG Spark AI -->
-          <article class="card">
-            <div>
-              <span class="card-tag tag-b2b">B2B Digital Solutions</span>
-              <h3>IG Spark AI</h3>
-              <p>
-                Conversion-focused business websites, appointment booking funnels, and 24/7 enquiry reception built for service-based SMEs.
-              </p>
-              <ul class="feature-list">
-                <li>5-page business websites &amp; local landing pages</li>
-                <li>Lead-capture booking funnels for high-ticket services</li>
-                <li>24/7 automated enquiry reception &amp; routing</li>
-              </ul>
-              <div class="honest-note">
-                Transparency: Industry showcases on our site are clearly labeled as <strong>Concept / Demo Showcase</strong> examples.
-              </div>
+          <article class="flagship-card reveal" id="brand-igspark">
+            <div class="flagship-card__media">
+              <img src="assets/igspark-ai-showcase.jpg" alt="IG Spark AI Commercial Website and Funnel Showcase" loading="lazy">
+              <span class="media-badge">Concept / Demo Showcase</span>
             </div>
-            <div class="card-actions">
-              <a href="https://www.igsparkai.com/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Visit igsparkai.com</a>
-              <a href="https://www.facebook.com/igsparkai" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Facebook</a>
-              <a href="https://www.instagram.com/igsparkai/" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Instagram</a>
+            <div class="flagship-card__body">
+              <div>
+                <div class="brand-lockup">
+                  <img src="assets/igspark-ai-logo.png" alt="IG Spark AI Logo" class="brand-lockup__icon" width="38" height="38">
+                  <h3 class="brand-lockup__name">IG Spark AI</h3>
+                </div>
+                <p class="flagship-card__desc">
+                  Commercial websites, appointment booking funnels, and 24/7 automated enquiry reception designed for clinics, trades, and local service businesses.
+                </p>
+                <ul class="check-list">
+                  <li>5-page commercial websites &amp; conversion-ready landing pages</li>
+                  <li>Structured booking funnels that capture after-hours enquiries</li>
+                  <li>24/7 front-desk routing so high-ticket leads never slip away</li>
+                </ul>
+                <div class="boundary-note">
+                  Transparency: Industry examples on igsparkai.com are clearly marked as <strong>Concept / Demo Showcase</strong> builds.
+                </div>
+              </div>
+              <div class="card-actions">
+                <a href="https://www.igsparkai.com/" target="_blank" rel="noopener noreferrer" class="btn btn--glow btn--sm">Visit igsparkai.com</a>
+                <a href="https://www.facebook.com/igsparkai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Facebook</a>
+                <a href="https://www.instagram.com/igsparkai/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Instagram</a>
+              </div>
             </div>
           </article>
 
           <!-- SciSpark Lab -->
-          <article class="card card-edu">
-            <div>
-              <span class="card-tag tag-edu">Cambridge Year 7–9 Science</span>
-              <h3>SciSpark Lab</h3>
-              <p>
-                Unit-by-unit Cambridge Year 7–9 science understanding aligned with what your child's school is teaching right now, guided by real teachers.
-              </p>
-              <ul class="feature-list">
-                <li>Aligned to school textbook chapters &amp; current units</li>
-                <li>Focuses on genuine conceptual understanding, not rote memorisation</li>
-                <li>Human-teacher oversight for every learning unit</li>
-              </ul>
-              <div class="honest-note">
-                Transparency: Textbook-to-unit alignment is structured by curriculum mapping with human teacher guidance.
-              </div>
+          <article class="flagship-card flagship-card--edu reveal" id="brand-scispark">
+            <div class="flagship-card__media">
+              <img src="assets/scispark-lab-hero-16x9.png" alt="SciSpark Lab Cambridge Year 7-9 Science" loading="lazy">
+              <span class="media-badge">Cambridge Year 7–9</span>
             </div>
-            <div class="card-actions">
-              <a href="https://scisparklab.com" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">Visit scisparklab.com</a>
-              <a href="https://t.me/IGSparkCentreBot" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">Parent Enquiry</a>
+            <div class="flagship-card__body">
+              <div>
+                <div class="brand-lockup">
+                  <img src="assets/scispark-lab-logo-horizontal-dark.svg" alt="SciSpark Lab Logo" class="brand-lockup__svg">
+                </div>
+                <p class="flagship-card__desc">
+                  Unit-by-unit Cambridge Year 7–9 science understanding aligned with what your child's school is teaching right now, guided by real teachers.
+                </p>
+                <ul class="check-list">
+                  <li>Structured textbook-to-unit chapter alignment</li>
+                  <li>Focuses on genuine conceptual understanding over rote memorisation</li>
+                  <li>Human-teacher oversight for every learning unit</li>
+                </ul>
+                <div class="boundary-note">
+                  Transparency: Curriculum alignment is guided by human teachers with honest learning boundaries.
+                </div>
+              </div>
+              <div class="card-actions">
+                <a href="https://scisparklab.com" target="_blank" rel="noopener noreferrer" class="btn btn--teal btn--sm">Visit scisparklab.com</a>
+                <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Facebook</a>
+                <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Instagram</a>
+              </div>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="contact" class="support-section">
-      <div class="container">
-        <div class="section-head">
-          <h2>Official Support &amp; Omnichannel Desk</h2>
-          <p>Reach our front-desk team through any verified channel below.</p>
+    <section class="sec credibility" id="standards">
+      <div class="wrap cred-grid">
+        <div class="portrait-frame reveal">
+          <img src="assets/founder-portrait.jpg" alt="IG Spark Centre Founder" loading="lazy">
+        </div>
+        <div class="cred-content reveal">
+          <span class="sec__tag">Agency Standards</span>
+          <h2>Clean Architecture, Zero Hype, Real-Need Delivery</h2>
+          <p>
+            Every project under IG Spark Centre is built around one principle: clarity converts. Whether we are designing a commercial booking funnel for a local clinic or structuring a Year 7–9 science unit, we strip away bloated templates and empty promises.
+          </p>
+          <p>
+            We ship fast, keep every showcase honest, and back every client enquiry with responsive human-supervised channels.
+          </p>
+          <div class="pillars">
+            <div class="pillar">
+              <strong>Clean Structure</strong>
+              <span>Mobile-first, fast-loading pages built for clarity.</span>
+            </div>
+            <div class="pillar">
+              <strong>Zero Exaggeration</strong>
+              <span>Honest demo labeling and transparent scope.</span>
+            </div>
+            <div class="pillar">
+              <strong>Real Delivery</strong>
+              <span>Scoped to actual business and learning needs.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="concierge">
+      <div class="wrap">
+        <div class="sec__head reveal">
+          <span class="sec__tag">Omnichannel Concierge Hub</span>
+          <h2>Direct Official Channels</h2>
+          <p>Connect with our front-desk team through any verified channel below.</p>
         </div>
 
-        <div class="channels-grid">
-          <div class="channel-box">
-            <span class="channel-label">24/7 Automated Desk</span>
+        <div class="concierge-grid">
+          <div class="glass-box reveal">
+            <span class="glass-box__tag">24/7 Automated Desk</span>
             <h3>Telegram Reception</h3>
-            <p>Instant routing for both IG Spark AI business enquiries and SciSpark Lab parent questions.</p>
-            <a href="https://t.me/IGSparkCentreBot" target="_blank" rel="noopener noreferrer" class="channel-link">@IGSparkCentreBot →</a>
+            <p>Instant routing for IG Spark AI business enquiries and SciSpark Lab parent questions.</p>
+            <div class="glass-box__links">
+              <a href="https://t.me/IGSparkCentreBot" target="_blank" rel="noopener noreferrer">@IGSparkCentreBot →</a>
+            </div>
           </div>
 
-          <div class="channel-box">
-            <span class="channel-label">Official Email</span>
+          <div class="glass-box reveal">
+            <span class="glass-box__tag">Official Email</span>
             <h3>General &amp; Business Desk</h3>
             <p>For project proposals, partnership enquiries, and official correspondence.</p>
-            <a href="mailto:info@igsparkcentre.com" class="channel-link">info@igsparkcentre.com →</a>
+            <div class="glass-box__links">
+              <a href="mailto:info@igsparkcentre.com">info@igsparkcentre.com →</a>
+            </div>
           </div>
 
-          <div class="channel-box">
-            <span class="channel-label">WhatsApp Support</span>
+          <div class="glass-box reveal">
+            <span class="glass-box__tag">Social Channels</span>
+            <h3>Facebook &amp; Instagram</h3>
+            <p>Follow each brand on its dedicated social channels.</p>
+            <div class="glass-box__links">
+              <a href="https://www.facebook.com/igsparkai" target="_blank" rel="noopener noreferrer">IG Spark AI FB</a>
+              <a href="https://www.instagram.com/igsparkai/" target="_blank" rel="noopener noreferrer">@igsparkai</a>
+              <a href="https://scisparklab.com" target="_blank" rel="noopener noreferrer">SciSpark Lab</a>
+            </div>
+          </div>
+
+          <div class="glass-box reveal">
+            <span class="glass-box__tag">WhatsApp Support</span>
             <h3>Dedicated Support Line</h3>
-            <p>Dedicated business support number will be connected prior to public domain launch.</p>
-            <span class="pending-badge">Pending Dedicated Support SIM</span>
+            <p>Dedicated business support number will be connected on this slot.</p>
+            <span class="pending-pill">Dedicated Support SIM Pending</span>
           </div>
         </div>
       </div>
@@ -537,10 +988,47 @@
   </main>
 
   <footer>
-    <div class="container">
-      <div>&copy; 2026 IG Spark Centre. All rights reserved.</div>
-      <div class="footer-note">Local Preview Build · Prepared for igsparkcentre.com domain binding upon owner approval.</div>
+    <div class="wrap footer__in">
+      <div class="footer__brand">
+        <img src="assets/igspark-ai-logo.png" alt="IG Spark Centre" width="24" height="24">
+        <span>&copy; 2026 IG Spark Centre. All rights reserved.</span>
+      </div>
+      <div>IG Spark AI &amp; SciSpark Lab · Official Parent Hub</div>
     </div>
   </footer>
+
+  <script>
+    (function () {
+      var burger = document.getElementById("nav-burger");
+      var drawer = document.getElementById("mobile-drawer");
+      if (burger && drawer) {
+        burger.addEventListener("click", function () {
+          var open = drawer.classList.toggle("is-open");
+          burger.setAttribute("aria-expanded", open ? "true" : "false");
+        });
+        drawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            drawer.classList.remove("is-open");
+            burger.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      var els = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        els.forEach(function (el) { io.observe(el); });
+      } else {
+        els.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    })();
+  </script>
 </body>
 </html>
