@@ -4,8 +4,16 @@
   var GA_ID = 'G-BR8ZX96245'; // 1-line swap if a dedicated GA4 stream is created later
   var SITE_BRAND = 'igsparkcentre';
   var ALERT_URL = 'https://scisparklab.com/api/site-alert';
-  var VISIT_KEY = 'igspark_v_ts';
-  var VISIT_WINDOW_MS = 20 * 60 * 1000;
+  var VISIT_KEY = 'igspark_v_map';
+  var VISIT_COUNT_KEY = 'igspark_v_cnt';
+  var VISIT_WINDOW_MS = 90 * 1000;
+  var MAX_SESSION_VISITS = 25;
+  var ANON_VID_KEY = 'igspark_anon_vid';
+  var ANON_DAY_KEY = 'igspark_anon_day';
+  var ANON_VC_KEY = 'igspark_anon_vc';
+  var ANON_KR_KEY = 'igspark_anon_kr';
+  var WATCHED_CODES = { pricing: 1, lessons: 1, demo: 1, 'level-demo': 1, signin: 1, login: 1, signup: 1, schools: 1, 'school-inquiry': 1, contact: 1 };
+  var uach = { platform: (navigator.userAgentData && typeof navigator.userAgentData.platform === 'string') ? navigator.userAgentData.platform : '', model: '', loaded: false };
   var ua = navigator.userAgent || '';
   if (navigator.webdriver === true || /HeadlessChrome|Lighthouse|bot|crawl|spider/i.test(ua)) return;
 
@@ -34,16 +42,87 @@
     return /mobile|iphone|ipod/i.test(ua) ? 'mobile' : 'desktop';
   }
 
-  function sendAlert(eventName, label) {
-    var body = JSON.stringify({
-      site: SITE_BRAND,
-      event: eventName,
-      path: pathForAlert(),
-      label: label,
-      refHost: referrerHost(),
-      device: deviceType(),
-      wd: false
-    });
+  function screenSize() {
+    try {
+      var s = window.screen;
+      if (s && s.width >= 200 && s.height >= 200) return Math.round(s.width) + 'x' + Math.round(s.height);
+    } catch (_) {}
+    return '';
+  }
+
+  function clientLang() {
+    try {
+      var l = String(navigator.language || '').trim();
+      return /^[a-z]{2}(?:-[a-z]{2})?$/i.test(l) ? l : '';
+    } catch (_) { return ''; }
+  }
+
+  function clientTz() {
+    try {
+      var z = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      return z.length <= 40 && /^[A-Za-z0-9_+-]{1,20}\/[A-Za-z0-9_+-]{1,20}(?:\/[A-Za-z0-9_+-]{1,20})?$/.test(z) ? z : '';
+    } catch (_) { return ''; }
+  }
+
+  function mytDay(ts) { return new Date(ts + 8 * 3600 * 1000).toISOString().slice(0, 10); }
+
+  function watchedCode(p) {
+    var seg = String(p || '').toLowerCase().replace(/\.html$/, '').replace(/^\/+/, '').split('/')[0];
+    return WATCHED_CODES[seg] ? seg : '';
+  }
+
+  function genVid() {
+    var abc = 'abcdefghijklmnopqrstuvwxyz0123456789', out = '', i;
+    try {
+      var arr = new Uint8Array(10);
+      window.crypto.getRandomValues(arr);
+      for (i = 0; i < 10; i++) out += abc[arr[i] % abc.length];
+      return out;
+    } catch (_) {
+      for (i = 0; i < 10; i++) out += abc[Math.floor(Math.random() * abc.length)];
+      return out;
+    }
+  }
+
+  function anonState(bump, pagePath) {
+    var state = { vid: '', vc: 0, kr: [] };
+    try {
+      var ls = window.localStorage;
+      if (!ls) return state;
+      var vid = ls.getItem(ANON_VID_KEY) || '';
+      if (!/^[a-z0-9]{8,12}$/i.test(vid)) { vid = genVid(); ls.setItem(ANON_VID_KEY, vid); }
+      var today = mytDay(Date.now());
+      var sameDay = ls.getItem(ANON_DAY_KEY) === today;
+      var vc = sameDay ? Math.min(99, Math.max(0, Number(ls.getItem(ANON_VC_KEY)) || 0)) : 0;
+      var rawKr = sameDay ? (ls.getItem(ANON_KR_KEY) || '') : '';
+      var kr = rawKr ? rawKr.split(',').filter(function (k) { return Boolean(WATCHED_CODES[k]); }).slice(0, 10) : [];
+      if (bump) {
+        vc = Math.min(99, vc + 1);
+        var code = watchedCode(pagePath);
+        if (code && kr.indexOf(code) === -1 && kr.length < 10) kr.push(code);
+        ls.setItem(ANON_DAY_KEY, today);
+        ls.setItem(ANON_VC_KEY, String(vc));
+        ls.setItem(ANON_KR_KEY, kr.join(','));
+      }
+      state = { vid: vid, vc: vc, kr: kr };
+    } catch (_) {}
+    return state;
+  }
+
+  function sendAlert(eventName, label, presetAnon) {
+    var pagePath = pathForAlert();
+    var anon = presetAnon || anonState(false, pagePath);
+    var payload = {
+      site: SITE_BRAND, event: eventName, path: pagePath, label: label,
+      refHost: referrerHost(), device: deviceType(), wd: false
+    };
+    var sc = screenSize(); if (sc) payload.screen = sc;
+    var lg = clientLang(); if (lg) payload.lang = lg;
+    var tz = clientTz(); if (tz) payload.tz = tz;
+    if (anon.vid) { payload.vid = anon.vid; if (anon.vc) payload.vc = anon.vc; if (anon.kr.length) payload.kr = anon.kr; }
+    if (uach.platform) payload.uachPlatform = uach.platform;
+    if (uach.model) payload.uachModel = uach.model;
+    var body = JSON.stringify(payload);
 
     try {
       if (navigator.sendBeacon && navigator.sendBeacon(ALERT_URL, body)) return;
@@ -71,12 +150,36 @@
 
   function sendVisit() {
     var now = Date.now();
+    var pagePath = pathForAlert();
+    var routeKey = SITE_BRAND + ':' + pagePath;
     try {
-      var previous = Number(sessionStorage.getItem(VISIT_KEY));
-      if (previous > 0 && now >= previous && now - previous < VISIT_WINDOW_MS) return;
-      sessionStorage.setItem(VISIT_KEY, String(now));
+      var cnt = Number(sessionStorage.getItem(VISIT_COUNT_KEY)) || 0;
+      if (cnt >= MAX_SESSION_VISITS) return;
+      var raw = sessionStorage.getItem(VISIT_KEY);
+      var map = raw ? JSON.parse(raw) : {};
+      var prev = Number(map && map[routeKey]) || 0;
+      if (prev > 0 && now >= prev && now - prev < VISIT_WINDOW_MS) return;
+      map[routeKey] = now;
+      sessionStorage.setItem(VISIT_KEY, JSON.stringify(map));
+      sessionStorage.setItem(VISIT_COUNT_KEY, String(cnt + 1));
     } catch (_) {}
-    sendAlert('page_visit', '');
+    var anon = anonState(true, pagePath);
+    var uad = navigator.userAgentData;
+    if (uad && typeof uad.getHighEntropyValues === 'function' && !uach.loaded) {
+      var fired = false;
+      var finish = function () { if (fired) return; fired = true; sendAlert('page_visit', '', anon); };
+      var timer = setTimeout(finish, 250);
+      try {
+        uad.getHighEntropyValues(['model', 'platform', 'platformVersion']).then(function (h) {
+          uach.loaded = true;
+          if (h && typeof h.platform === 'string' && h.platform) uach.platform = h.platform;
+          if (h && typeof h.model === 'string' && h.model) uach.model = h.model;
+          clearTimeout(timer); finish();
+        }, function () { clearTimeout(timer); finish(); });
+      } catch (_) { clearTimeout(timer); finish(); }
+      return;
+    }
+    sendAlert('page_visit', '', anon);
   }
 
   function onClick(event) {
