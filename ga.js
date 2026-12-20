@@ -12,6 +12,10 @@
   var ANON_DAY_KEY = 'igspark_anon_day';
   var ANON_VC_KEY = 'igspark_anon_vc';
   var ANON_KR_KEY = 'igspark_anon_kr';
+  var OWNER_MUTE_KEY = 'igspark_owner_mute_v1';
+  var OWNER_MUTE_FORMAT = /^v1\.[a-z0-9._-]{10,160}$/i;
+  var activeOwnerMute = '';
+  var firstPartyAlert = SITE_BRAND === 'scisparklab' && ALERT_URL === '/api/site-alert';
   var WATCHED_CODES = { pricing: 1, lessons: 1, demo: 1, 'level-demo': 1, signin: 1, login: 1, signup: 1, schools: 1, 'school-inquiry': 1, contact: 1 };
   var uach = { platform: (navigator.userAgentData && typeof navigator.userAgentData.platform === 'string') ? navigator.userAgentData.platform : '', model: '', loaded: false };
   var ua = navigator.userAgent || '';
@@ -109,6 +113,20 @@
     return state;
   }
 
+  function activateOwnerMute() {
+    try {
+      var url = new URL(window.location.href);
+      var token = url.searchParams.get('owner_mute');
+      if (token === null) return;
+      url.searchParams.delete('owner_mute');
+      try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch (_) {}
+      if (!OWNER_MUTE_FORMAT.test(token)) return;
+      activeOwnerMute = token;
+      try { window.localStorage.setItem(OWNER_MUTE_KEY, token); } catch (_) {}
+      sendAlert('owner_mute_activate', '');
+    } catch (_) {}
+  }
+
   function sendAlert(eventName, label, presetAnon) {
     var pagePath = pathForAlert();
     var anon = presetAnon || anonState(false, pagePath);
@@ -122,16 +140,23 @@
     if (anon.vid) { payload.vid = anon.vid; if (anon.vc) payload.vc = anon.vc; if (anon.kr.length) payload.kr = anon.kr; }
     if (uach.platform) payload.uachPlatform = uach.platform;
     if (uach.model) payload.uachModel = uach.model;
+    var ownerMute = activeOwnerMute;
+    try { ownerMute = ownerMute || window.localStorage.getItem(OWNER_MUTE_KEY); } catch (_) {}
+    if (OWNER_MUTE_FORMAT.test(ownerMute)) payload.ownerMute = ownerMute;
     var body = JSON.stringify(payload);
 
-    try {
-      if (navigator.sendBeacon && navigator.sendBeacon(ALERT_URL, body)) return;
-    } catch (_) {}
+    var activation = eventName === 'owner_mute_activate';
+    if (!activation) {
+      try {
+        if (navigator.sendBeacon && navigator.sendBeacon(ALERT_URL, body)) return;
+      } catch (_) {}
+    }
     try {
       fetch(ALERT_URL, {
         method: 'POST',
         mode: 'cors',
         credentials: 'omit',
+        referrerPolicy: 'no-referrer',
         keepalive: true,
         headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
         body: body
@@ -201,6 +226,7 @@
   }
 
   function start() {
+    activateOwnerMute();
     window.dataLayer = window.dataLayer || [];
     window.gtag = gtag;
     gtag('js', new Date());
