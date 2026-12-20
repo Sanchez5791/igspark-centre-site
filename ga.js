@@ -13,9 +13,8 @@
   var ANON_VC_KEY = 'igspark_anon_vc';
   var ANON_KR_KEY = 'igspark_anon_kr';
   var OWNER_MUTE_KEY = 'igspark_owner_mute_v1';
-  var OWNER_MUTE_FORMAT = /^v1\.[a-z0-9._-]{10,160}$/i;
-  var activeOwnerMute = '';
-  var firstPartyAlert = SITE_BRAND === 'scisparklab' && ALERT_URL === '/api/site-alert';
+  var OWNER_ACTIVATION_FORMAT = /^v2\.act\.[a-z0-9.-]{70,185}$/;
+  var OWNER_SESSION_FORMAT = /^v2\.ses\.[a-z0-9.-]{70,185}$/;
   var WATCHED_CODES = { pricing: 1, lessons: 1, demo: 1, 'level-demo': 1, signin: 1, login: 1, signup: 1, schools: 1, 'school-inquiry': 1, contact: 1 };
   var uach = { platform: (navigator.userAgentData && typeof navigator.userAgentData.platform === 'string') ? navigator.userAgentData.platform : '', model: '', loaded: false };
   var ua = navigator.userAgent || '';
@@ -113,18 +112,52 @@
     return state;
   }
 
+  function readOwnerMuteFragment() {
+    var parts = window.location.hash.slice(1).split('&');
+    var kept = [];
+    var tokens = [];
+    parts.forEach(function (part) {
+      var equals = part.indexOf('=');
+      var name = equals < 0 ? part : part.slice(0, equals);
+      if (name === 'owner_mute') tokens.push(equals < 0 ? '' : part.slice(equals + 1));
+      else kept.push(part);
+    });
+    if (!tokens.length) return '';
+    var path = window.location.pathname + window.location.search + (kept.length ? '#' + kept.join('&') : '');
+    window.history.replaceState(window.history.state, '', path);
+    return tokens.length === 1 && OWNER_ACTIVATION_FORMAT.test(tokens[0]) ? tokens[0] : '';
+  }
+
+  function postSiteAlert(payload) {
+    return fetch(ALERT_URL, {
+      method: 'POST', mode: 'cors', credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: payload.event !== 'owner_mute_activate',
+      headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+      body: JSON.stringify(payload)
+    });
+  }
+
   function activateOwnerMute() {
+    var token = readOwnerMuteFragment();
+    if (!token) return null;
+    return Promise.resolve().then(function () {
+      return postSiteAlert({ site: SITE_BRAND, event: 'owner_mute_activate', activationToken: token });
+    }).then(function (response) {
+      if (response.ok) return response.json();
+    }).then(function (result) {
+      if (result && OWNER_SESSION_FORMAT.test(result.sessionToken)) {
+        window.localStorage.setItem(OWNER_MUTE_KEY, result.sessionToken);
+      }
+    }).catch(function () {});
+  }
+
+  function sendCompanionAlert(payload) {
     try {
-      var url = new URL(window.location.href);
-      var token = url.searchParams.get('owner_mute');
-      if (token === null) return;
-      url.searchParams.delete('owner_mute');
-      try { window.history.replaceState(window.history.state, '', url.pathname + url.search + url.hash); } catch (_) {}
-      if (!OWNER_MUTE_FORMAT.test(token)) return;
-      activeOwnerMute = token;
-      try { window.localStorage.setItem(OWNER_MUTE_KEY, token); } catch (_) {}
-      sendAlert('owner_mute_activate', '');
+      var sessionToken = window.localStorage.getItem(OWNER_MUTE_KEY);
+      if (OWNER_SESSION_FORMAT.test(sessionToken)) payload.ownerMute = sessionToken;
     } catch (_) {}
+    try { postSiteAlert(payload).catch(function () {}); } catch (_) {}
   }
 
   function sendAlert(eventName, label, presetAnon) {
@@ -140,28 +173,7 @@
     if (anon.vid) { payload.vid = anon.vid; if (anon.vc) payload.vc = anon.vc; if (anon.kr.length) payload.kr = anon.kr; }
     if (uach.platform) payload.uachPlatform = uach.platform;
     if (uach.model) payload.uachModel = uach.model;
-    var ownerMute = activeOwnerMute;
-    try { ownerMute = ownerMute || window.localStorage.getItem(OWNER_MUTE_KEY); } catch (_) {}
-    if (OWNER_MUTE_FORMAT.test(ownerMute)) payload.ownerMute = ownerMute;
-    var body = JSON.stringify(payload);
-
-    var activation = eventName === 'owner_mute_activate';
-    if (!activation) {
-      try {
-        if (navigator.sendBeacon && navigator.sendBeacon(ALERT_URL, body)) return;
-      } catch (_) {}
-    }
-    try {
-      fetch(ALERT_URL, {
-        method: 'POST',
-        mode: 'cors',
-        credentials: 'omit',
-        referrerPolicy: 'no-referrer',
-        keepalive: true,
-        headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
-        body: body
-      }).catch(function () {});
-    } catch (_) {}
+    sendCompanionAlert(payload);
   }
 
   function gtag() { window.dataLayer.push(arguments); }
@@ -226,7 +238,10 @@
   }
 
   function start() {
-    activateOwnerMute();
+    var activation;
+    try { activation = activateOwnerMute(); } catch (_) { return; }
+    if (activation) activation.then(sendVisit);
+    else sendVisit();
     window.dataLayer = window.dataLayer || [];
     window.gtag = gtag;
     gtag('js', new Date());
@@ -244,7 +259,6 @@
     document.head.appendChild(script);
 
     document.addEventListener('click', onClick, true);
-    sendVisit();
   }
 
   if (document.prerendering) {
