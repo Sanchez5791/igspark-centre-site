@@ -4,57 +4,51 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>IG Spark Centre | Commercial Websites &amp; International Science Education</title>
-  <meta name="description" content="IG Spark Centre is the parent hub for IG Spark AI (commercial websites and 24/7 enquiry systems) and SciSpark Lab (Cambridge Lower Secondary Science Years 7–9 · 34 live units · 392 bilingual lessons; Pearson Edexcel, IGCSE, Primary Science, and MathSpark Lab in preparation). Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel.">
+  <meta name="description" content="The parent hub for IG Spark AI commercial websites, SciSpark Lab (live and open for trial), and MathSpark Lab (in production, preview only). Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel.">
   <meta property="og:title" content="IG Spark Centre | Commercial Websites &amp; International Science Education">
-  <meta property="og:description" content="Parent hub for IG Spark AI and SciSpark Lab. Commercial websites plus teacher-guided Cambridge Lower Secondary Science (Years 7–9 · 34 live units · 392 bilingual lessons). Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel.">
+  <meta property="og:description" content="IG Spark AI commercial websites, SciSpark Lab (live and open for trial), and MathSpark Lab (in production, preview only). Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel.">
   <meta property="og:url" content="https://www.igsparkcentre.com/">
   <meta property="og:site_name" content="IG Spark Centre">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.igsparkcentre.com/">
   <meta name="google-site-verification" content="r1Qq3jyeOD-p44-dy8AbuAedHYuND-wIjYilWFKNVG4" />
-  <meta name="theme-color" content="#171413">
+  <meta name="theme-color" content="#0B162C">
   <link rel="icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Sora:wght@600;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=Inter:wght@400;500;600;700&amp;family=Sora:wght@600;700&amp;display=swap">
 
   <style>
-    /* Warm Obsidian / Cream / Amber-Gold — IG Spark Centre brand family (aligned with scisparklab.com).
-       Light pairs (ink on cream, accent-ink on paper) and dark pairs (cream on obsidian) both hold WCAG AA >= 4.5:1. */
     :root {
       --bg: #FCFBF8;
       --bg-elevated: #F7F3EC;
       --surface: #FFFFFF;
-      --surface-solid: #FFFFFF;
       --border: #E6DFD3;
       --border-strong: #D9D0BF;
-      --border-glow: rgba(217, 107, 39, 0.55);
+      --border-glow: rgba(200, 162, 82, 0.55);
 
       --ink: #171413;
       --ink-soft: #4A433C;
       --muted: #5E564E;
 
-      --obsidian: #171413;
-      --obsidian-2: #1B1512;
+      --obsidian: #0B162C;
+      --obsidian-2: #102840;
       --cream: #FCFBF8;
       --cream-soft: #D9CFC3;
       --cream-muted: #C9BCAD;
       --cream-border: rgba(252, 251, 248, 0.14);
       --cream-glass: rgba(252, 251, 248, 0.06);
 
-      --accent: #E07A2F;
-      --accent-strong: #D96B27;
-      --accent-ink: #A84E10;
-      --accent-soft: #FFF4EA;
-      --accent-on-dark: #FDBA74;
-      --gold: #D4AF37;
-      --edu: #2E7D5B;
+      --gold: #C8A252;
+      --sci: #0F766E;
+      --math: #1D4ED8;
+      --nav-h: 68px;
 
       --radius: 18px;
-      --shadow-card: 0 1px 2px rgba(23, 20, 19, 0.04), 0 10px 30px rgba(23, 20, 19, 0.06);
-      --shadow-card-hover: 0 24px 60px rgba(23, 20, 19, 0.12);
+      --shadow-card: 0 1px 2px rgba(11, 22, 44, 0.04), 0 10px 30px rgba(11, 22, 44, 0.06);
+      --shadow-card-hover: 0 24px 60px rgba(11, 22, 44, 0.12);
       --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
       --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       --display: "Sora", "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -70,12 +64,16 @@
       scroll-behavior: smooth;
     }
 
+    main[id],
+    main [id] {
+      scroll-margin-top: 88px;
+    }
+
     body {
       font-family: var(--sans);
       background: var(--bg);
       color: var(--ink);
       line-height: 1.65;
-      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
     }
 
@@ -86,16 +84,19 @@
 
     a:focus-visible,
     button:focus-visible {
-      outline: 3px solid var(--accent-ink);
+      outline: 3px solid var(--obsidian-2);
       outline-offset: 3px;
     }
 
-    .hero a:focus-visible {
-      outline-color: var(--accent-on-dark);
+    .hero a:focus-visible,
+    .nav :focus-visible,
+    .mobile-drawer :focus-visible {
+      outline-color: var(--gold);
     }
 
     ::selection {
-      background: rgba(224, 122, 47, 0.32);
+      background: var(--gold);
+      color: var(--obsidian);
     }
 
     img {
@@ -105,73 +106,93 @@
 
     .wrap {
       width: 100%;
-      max-width: 1180px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 24px;
     }
 
-    /* Sticky Warm-Paper Nav */
     .nav {
       position: fixed;
       top: 0;
       left: 0;
       right: 0;
       z-index: 100;
-      background: rgba(252, 251, 248, 0.86);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
+      background: var(--obsidian);
+      border-bottom: 1px solid var(--border-glow);
     }
 
     .nav__in {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 74px;
+      height: calc(var(--nav-h) - 1px);
       gap: 18px;
     }
 
     .nav__brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      font-family: var(--display);
-      font-weight: 700;
-      font-size: 1.05rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--ink);
+      flex: none;
     }
 
     .nav__logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      object-fit: cover;
-      border: 1px solid var(--border-strong);
+      width: auto;
+      height: 46px;
     }
 
     .nav__links {
       display: flex;
       align-items: center;
-      gap: 28px;
-      font-size: 0.92rem;
-      font-weight: 500;
-      color: var(--muted);
+      gap: 12px;
     }
 
     .nav__links a {
-      transition: color 0.2s ease;
+      min-height: 38px;
     }
 
-    .nav__links a:hover {
-      color: var(--ink);
+    .brand--sci { --brand-color: var(--sci); }
+    .brand--math { --brand-color: var(--math); }
+    .brand--ai { --brand-color: var(--gold); }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border: 1px solid var(--cream-border);
+      border-radius: 999px;
+      color: var(--cream);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .brand-link:hover {
+      border-color: var(--gold);
+      background: var(--cream-glass);
+    }
+
+    .brand-link::before {
+      content: "";
+      flex: none;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand-color);
+      box-shadow: 0 0 0 1px var(--cream-border);
     }
 
     .nav__actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 18px;
+      color: var(--cream);
+      font-size: 0.86rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nav__section:hover {
+      color: var(--gold);
     }
 
     .btn {
@@ -192,53 +213,37 @@
       transform: translateY(-2px);
     }
 
-    /* Living-amber primary CTA (gradient + static top-light; animated sheen lives in the motion block below) */
     .btn--glow {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: var(--obsidian);
-      box-shadow: 0 8px 24px rgba(217, 107, 39, 0.32);
-    }
-
-    .btn--glow::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0) 55%);
-      pointer-events: none;
+      background: var(--obsidian);
+      color: var(--surface);
+      border-color: var(--obsidian);
+      box-shadow: 0 8px 24px rgba(11, 22, 44, 0.14);
     }
 
     .btn--glow:hover {
-      background: var(--obsidian);
-      color: var(--accent-on-dark);
-      box-shadow: 0 14px 32px rgba(23, 20, 19, 0.32);
+      border-color: var(--gold);
+      box-shadow: 0 14px 32px rgba(11, 22, 44, 0.22);
     }
 
-    .btn--edu {
-      background: var(--obsidian);
-      color: var(--cream);
-      border-color: var(--obsidian);
-      box-shadow: 0 8px 24px rgba(23, 20, 19, 0.18);
+    .nav .btn--glow,
+    .hero .btn--glow {
+      border-color: var(--border-glow);
     }
 
-    .btn--edu:hover {
-      background: #2A221E;
-      border-color: #2A221E;
-      box-shadow: 0 14px 32px rgba(23, 20, 19, 0.28);
+    .nav .btn--glow:hover,
+    .hero .btn--glow:hover {
+      border-color: var(--gold);
     }
 
     .btn--ghost {
       background: var(--surface);
-      color: var(--ink);
+      color: var(--obsidian);
       border-color: var(--border-strong);
     }
 
     .btn--ghost:hover {
-      border-color: var(--accent-ink);
-      background: var(--accent-soft);
+      border-color: var(--gold);
+      background: var(--bg);
     }
 
     .btn--sm {
@@ -251,8 +256,8 @@
       width: 42px;
       height: 42px;
       border-radius: 10px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
+      border: 1px solid var(--border-glow);
+      background: var(--obsidian);
       align-items: center;
       justify-content: center;
       flex-direction: column;
@@ -263,7 +268,7 @@
     .nav__burger span {
       width: 18px;
       height: 2px;
-      background: var(--ink);
+      background: var(--cream);
       border-radius: 2px;
       transition: transform 0.2s ease, opacity 0.2s ease;
     }
@@ -271,42 +276,37 @@
     .mobile-drawer {
       display: none;
       position: fixed;
-      top: 74px;
+      top: var(--nav-h);
       left: 0;
       right: 0;
-      background: rgba(252, 251, 248, 0.97);
-      backdrop-filter: blur(16px);
-      border-bottom: 1px solid var(--border);
-      padding: 20px 24px 28px;
+      background: var(--obsidian);
+      color: var(--cream);
+      border-bottom: 1px solid var(--border-glow);
+      padding: 14px 20px 20px;
       z-index: 99;
-      flex-direction: column;
-      gap: 16px;
+      gap: 4px;
+      max-height: calc(100dvh - var(--nav-h));
+      overflow-y: auto;
     }
 
-    .mobile-drawer.is-open {
-      display: flex;
+    .mobile-drawer .brand-link {
+      justify-self: start;
+      min-height: 40px;
     }
 
-    .mobile-drawer a {
-      font-size: 1rem;
-      font-weight: 500;
-      color: var(--ink);
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(23, 20, 19, 0.08);
+    .mobile-drawer__section {
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--cream-border);
     }
 
-    .mobile-drawer a.btn {
-      color: var(--obsidian);
-      border-bottom-color: transparent;
+    .mobile-drawer__section:hover {
+      color: var(--gold);
     }
 
-    /* Cinematic Warm-Obsidian Hero */
+    /* Hero */
     .hero {
       position: relative;
-      min-height: 88vh;
-      display: flex;
-      align-items: center;
-      padding: 118px 0 72px;
+      padding: calc(var(--nav-h) + 48px) 0 32px;
       overflow: hidden;
       background: var(--obsidian);
       border-bottom: 1px solid var(--obsidian);
@@ -317,7 +317,7 @@
       inset: 0;
       background: url("assets/igspark-ai-hero-bg.jpg") center center / cover no-repeat;
       transform: scale(1.03);
-      filter: brightness(0.5) saturate(1.08);
+      filter: brightness(0.58) saturate(0.75);
       z-index: 0;
     }
 
@@ -325,10 +325,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(27, 21, 18, 0.62) 0%, rgba(27, 21, 18, 0.08) 70%),
-        radial-gradient(circle at 22% 28%, rgba(224, 122, 47, 0.2), transparent 48%),
-        radial-gradient(circle at 78% 72%, rgba(212, 175, 55, 0.14), transparent 45%),
-        linear-gradient(180deg, rgba(27, 21, 18, 0.6) 0%, rgba(27, 21, 18, 0.86) 82%, var(--obsidian) 100%);
+        linear-gradient(90deg, rgba(11, 22, 44, 0.88), rgba(16, 40, 64, 0.26) 86%),
+        linear-gradient(180deg, rgba(11, 22, 44, 0.35), var(--obsidian));
       z-index: 1;
     }
 
@@ -347,31 +345,6 @@
     .hero__in {
       position: relative;
       z-index: 2;
-      max-width: 1080px;
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      font-family: var(--mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-on-dark);
-      background: rgba(224, 122, 47, 0.12);
-      border: 1px solid rgba(224, 122, 47, 0.42);
-      padding: 7px 14px;
-      border-radius: 999px;
-      margin-bottom: 22px;
-    }
-
-    .eyebrow__dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--accent-on-dark);
-      box-shadow: 0 0 12px rgba(224, 122, 47, 0.85);
     }
 
     .hero h1 {
@@ -381,14 +354,14 @@
       letter-spacing: -0.03em;
       color: var(--cream);
       text-wrap: balance;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
     .hero__sub {
       font-size: clamp(1rem, 1.4vw, 1.125rem);
       color: var(--cream-soft);
-      max-width: 800px;
-      margin-bottom: 30px;
+      max-width: 840px;
+      margin-bottom: 20px;
     }
 
     .nb {
@@ -398,8 +371,8 @@
     .hero__cta {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 44px;
+      gap: 10px;
+      margin-bottom: 24px;
     }
 
     .hero .btn--ghost {
@@ -410,7 +383,7 @@
     }
 
     .hero .btn--ghost:hover {
-      border-color: var(--accent-on-dark);
+      border-color: var(--gold);
       background: rgba(252, 251, 248, 0.1);
     }
 
@@ -424,12 +397,10 @@
     .metric {
       position: relative;
       overflow: hidden;
-      background: var(--cream-glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid var(--cream-border);
+      background: var(--obsidian);
+      border: 1px solid var(--border-glow);
       border-radius: 14px;
-      padding: 17px 18px 15px;
+      padding: 12px 16px;
     }
 
     .metric::before {
@@ -439,7 +410,7 @@
       left: 18px;
       right: 18px;
       height: 2px;
-      background: linear-gradient(90deg, var(--accent-on-dark), rgba(251, 186, 116, 0));
+      background: linear-gradient(90deg, var(--gold), transparent);
     }
 
     .metric__val {
@@ -466,6 +437,10 @@
       padding: 92px 0;
     }
 
+    .brands {
+      padding-top: 32px;
+    }
+
     .sec__head {
       max-width: 680px;
       margin-bottom: 48px;
@@ -476,18 +451,23 @@
       font-size: 0.78rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: var(--accent-ink);
+      color: var(--muted);
       margin-bottom: 10px;
       display: block;
     }
 
-    .sec__head h2 {
+    .sec__head h2,
+    .platforms-heading {
       font-family: var(--display);
       font-size: clamp(1.75rem, 3.2vw, 2.45rem);
       letter-spacing: -0.025em;
       line-height: 1.2;
-      color: var(--ink);
+      color: var(--obsidian);
       margin-bottom: 12px;
+    }
+
+    .platforms-heading {
+      margin-bottom: 18px;
     }
 
     .sec__head p {
@@ -495,45 +475,67 @@
       font-size: 1.02rem;
     }
 
-    /* Flagship Dual Brand Showcase */
-    .brands-stack {
+    .platforms {
       display: grid;
-      gap: 32px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 32px;
     }
 
+    .platform-card,
     .flagship-card {
-      display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-glow);
       border-radius: var(--radius);
-      overflow: hidden;
       box-shadow: var(--shadow-card);
       transition: border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .flagship-card:hover {
-      border-color: var(--border-glow);
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-card-hover);
-    }
-
-    .flagship-card__media {
+    .platform-card {
       position: relative;
-      min-height: 340px;
-      background: var(--bg-elevated);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 24px;
       overflow: hidden;
     }
 
-    .flagship-card__media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.5s ease;
+    .platform-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto;
+      height: 4px;
+      background: var(--brand-color);
     }
 
-    .flagship-card:hover .flagship-card__media img {
-      transform: scale(1.03);
+    .platform-card__status {
+      color: var(--brand-color);
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .platform-card__description {
+      color: var(--ink-soft);
+      font-size: 0.94rem;
+    }
+
+    .platform-card .card-actions {
+      margin-top: auto;
+      padding-top: 4px;
+    }
+
+    .platform-card:hover,
+    .flagship-card:hover {
+      border-color: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    .flagship-card {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      overflow: hidden;
     }
 
     /* Multi-Device Web Design UI Showcase */
@@ -542,8 +544,7 @@
       min-height: 360px;
       padding: 28px 24px;
       background:
-        radial-gradient(circle at 20% 25%, rgba(224, 122, 47, 0.22), transparent 50%),
-        radial-gradient(circle at 82% 78%, rgba(212, 175, 55, 0.14), transparent 48%),
+        radial-gradient(circle at 20% 25%, rgba(200, 162, 82, 0.14), transparent 50%),
         var(--obsidian-2);
       display: flex;
       align-items: center;
@@ -565,10 +566,10 @@
       position: relative;
       width: 86%;
       max-width: 420px;
-      background: #2A221E;
+      background: var(--obsidian);
       border: 1px solid rgba(252, 251, 248, 0.14);
       border-radius: 12px;
-      box-shadow: 0 22px 48px rgba(23, 20, 19, 0.6);
+      box-shadow: 0 22px 48px rgba(11, 22, 44, 0.6);
       transform: translate(-14px, -10px);
       transition: transform 0.35s ease;
       overflow: hidden;
@@ -584,7 +585,7 @@
       align-items: center;
       gap: 8px;
       padding: 9px 12px;
-      background: rgba(23, 20, 19, 0.9);
+      background: var(--obsidian-2);
       border-bottom: 1px solid rgba(252, 251, 248, 0.1);
     }
 
@@ -601,7 +602,7 @@
     }
 
     .ui-dots span:first-child { background: #f87171; }
-    .ui-dots span:nth-child(2) { background: #fbbf24; }
+    .ui-dots span:nth-child(2) { background: var(--gold); }
     .ui-dots span:nth-child(3) { background: #34d399; }
 
     .ui-url {
@@ -622,8 +623,8 @@
     }
 
     .ui-hero-box {
-      background: linear-gradient(135deg, rgba(224, 122, 47, 0.2), rgba(27, 21, 18, 0.6));
-      border: 1px solid rgba(224, 122, 47, 0.42);
+      background: var(--obsidian-2);
+      border: 1px solid var(--border-glow);
       border-radius: 8px;
       padding: 12px;
     }
@@ -632,7 +633,7 @@
       display: inline-block;
       font-family: var(--mono);
       font-size: 0.62rem;
-      color: var(--accent-on-dark);
+      color: var(--gold);
       text-transform: uppercase;
       letter-spacing: 0.06em;
       margin-bottom: 6px;
@@ -660,8 +661,9 @@
       margin-top: 6px;
       padding: 5px 10px;
       border-radius: 6px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: var(--obsidian);
+      background: var(--obsidian);
+      color: var(--surface);
+      border: 1px solid var(--border-glow);
       font-size: 0.68rem;
       font-weight: 700;
     }
@@ -688,11 +690,11 @@
       right: 18px;
       bottom: 18px;
       width: 176px;
-      background: #2A221E;
+      background: var(--obsidian);
       border: 2px solid rgba(252, 251, 248, 0.2);
       border-radius: 18px;
       padding: 12px 10px;
-      box-shadow: 0 18px 40px rgba(23, 20, 19, 0.7);
+      box-shadow: 0 18px 40px rgba(11, 22, 44, 0.7);
       transform: translate(0, 0);
       transition: transform 0.35s ease;
       z-index: 2;
@@ -711,8 +713,8 @@
     }
 
     .ui-chat-bubble {
-      background: rgba(224, 122, 47, 0.16);
-      border: 1px solid rgba(224, 122, 47, 0.42);
+      background: var(--obsidian-2);
+      border: 1px solid var(--border-glow);
       border-radius: 8px;
       padding: 7px 8px;
       font-size: 0.66rem;
@@ -733,7 +735,7 @@
     .ui-input {
       height: 18px;
       border-radius: 4px;
-      background: rgba(23, 20, 19, 0.75);
+      background: var(--obsidian);
       border: 1px solid rgba(252, 251, 248, 0.2);
       font-size: 0.6rem;
       color: var(--cream-muted);
@@ -744,8 +746,9 @@
 
     .ui-submit {
       text-align: center;
-      background: linear-gradient(135deg, var(--accent), var(--accent-strong));
-      color: var(--obsidian);
+      background: var(--obsidian);
+      color: var(--surface);
+      border: 1px solid var(--border-glow);
       font-size: 0.65rem;
       font-weight: 700;
       padding: 5px;
@@ -778,8 +781,8 @@
       text-transform: uppercase;
       padding: 6px 11px;
       border-radius: 6px;
-      background: rgba(27, 21, 18, 0.86);
-      border: 1px solid rgba(252, 251, 248, 0.18);
+      background: var(--obsidian);
+      border: 1px solid var(--border-glow);
       color: var(--cream);
       backdrop-filter: blur(8px);
     }
@@ -806,16 +809,11 @@
       object-fit: contain;
     }
 
-    .brand-lockup__svg {
-      height: 34px;
-      width: auto;
-    }
-
     .brand-lockup__name {
       font-family: var(--display);
       font-size: 1.45rem;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--obsidian);
     }
 
     .flagship-card__desc {
@@ -842,12 +840,8 @@
       content: "→";
       position: absolute;
       left: 0;
-      color: var(--accent-ink);
+      color: var(--obsidian-2);
       font-weight: 700;
-    }
-
-    .flagship-card--edu .check-list li::before {
-      color: var(--edu);
     }
 
     .boundary-note {
@@ -883,15 +877,14 @@
       position: relative;
       border-radius: var(--radius);
       padding: 8px;
-      background: linear-gradient(145deg, rgba(224, 122, 47, 0.62), rgba(212, 175, 55, 0.5));
-      box-shadow: 0 24px 60px rgba(23, 20, 19, 0.16);
+      background: var(--border-glow);
+      box-shadow: 0 24px 60px rgba(11, 22, 44, 0.16);
     }
 
     .portrait-frame img {
       width: 100%;
       aspect-ratio: 4 / 5;
       object-fit: cover;
-      object-top: top;
       object-position: top center;
       border-radius: 12px;
     }
@@ -900,7 +893,7 @@
       font-family: var(--display);
       font-size: clamp(1.65rem, 3vw, 2.2rem);
       line-height: 1.22;
-      color: var(--ink);
+      color: var(--obsidian);
       margin-bottom: 16px;
     }
 
@@ -966,7 +959,7 @@
       font-size: 0.74rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
-      color: var(--accent-ink);
+      color: var(--muted);
     }
 
     .glass-box h3 {
@@ -988,27 +981,14 @@
       gap: 12px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: var(--accent-ink);
+      color: var(--obsidian);
     }
 
     .glass-box__links a:hover {
       text-decoration: underline;
     }
 
-    .pending-pill {
-      display: inline-block;
-      margin-top: auto;
-      font-family: var(--mono);
-      font-size: 0.76rem;
-      color: var(--accent-ink);
-      background: var(--accent-soft);
-      border: 1px solid rgba(217, 107, 39, 0.35);
-      padding: 6px 10px;
-      border-radius: 6px;
-      width: fit-content;
-    }
-
-    /* Footer (warm obsidian bookend) */
+    /* Footer */
     footer {
       background: var(--obsidian);
       padding: 40px 0 28px;
@@ -1048,7 +1028,7 @@
     }
 
     .footer__contact a {
-      color: var(--accent-on-dark);
+      color: var(--gold);
       font-weight: 600;
       white-space: nowrap;
     }
@@ -1058,7 +1038,7 @@
     }
 
     footer a:focus-visible {
-      outline-color: var(--accent-on-dark);
+      outline-color: var(--gold);
     }
 
     .footer__base {
@@ -1082,35 +1062,9 @@
       transform: translateY(0);
     }
 
-    /* Living-amber sheen: GPU-composited transform only, opt-in under no-preference
-       so it is automatically disabled for prefers-reduced-motion: reduce users. */
-    @media (prefers-reduced-motion: no-preference) {
-      .btn--glow::after {
-        content: "";
-        position: absolute;
-        z-index: -1;
-        inset: 0;
-        background: linear-gradient(112deg, transparent 25%, rgba(255, 255, 255, 0.24) 50%, transparent 72%);
-        transform: translate3d(-110%, 0, 0);
-        animation: amber-sheen 5.5s ease-in-out infinite;
-        pointer-events: none;
-      }
-
-      @keyframes amber-sheen {
-        0%, 30% { transform: translate3d(-110%, 0, 0); opacity: 0; }
-        42% { opacity: 1; }
-        80%, 100% { transform: translate3d(110%, 0, 0); opacity: 0; }
-      }
-    }
-
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
-      }
-
-      .btn--glow::after {
-        content: none;
-        animation: none;
       }
 
       .reveal {
@@ -1120,9 +1074,9 @@
       }
 
       .btn,
+      .platform-card,
       .flagship-card,
       .glass-box,
-      .flagship-card__media img,
       .ui-browser,
       .ui-phone,
       .nav__burger span {
@@ -1130,12 +1084,12 @@
       }
 
       .btn:hover,
+      .platform-card:hover,
       .flagship-card:hover,
       .glass-box:hover {
         transform: none;
       }
 
-      .flagship-card:hover .flagship-card__media img,
       .flagship-card:hover .ui-browser,
       .flagship-card:hover .ui-phone {
         transform: none;
@@ -1144,12 +1098,22 @@
 
     /* Responsive */
     @media (max-width: 960px) {
-      .flagship-card {
-        grid-template-columns: 1fr;
+      .nav__in,
+      .nav__actions {
+        gap: 12px;
       }
 
-      .flagship-card__media {
-        min-height: 240px;
+      .nav__links {
+        gap: 8px;
+      }
+
+      .brand-link {
+        gap: 6px;
+        padding-inline: 9px;
+      }
+
+      .flagship-card {
+        grid-template-columns: 1fr;
       }
 
       .cred-grid {
@@ -1165,14 +1129,26 @@
       }
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 767px) {
+      :root {
+        --nav-h: 58px;
+      }
+
+      .wrap {
+        padding-inline: 20px;
+      }
+
       .nav__links,
-      .nav__actions .btn--glow {
+      .nav__actions {
         display: none;
       }
 
       .nav__burger {
         display: inline-flex;
+      }
+
+      .mobile-drawer.is-open {
+        display: grid;
       }
 
       .hero__br {
@@ -1184,18 +1160,27 @@
       }
 
       .metrics,
+      .platforms,
       .pillars,
       .concierge-grid {
         grid-template-columns: 1fr;
       }
 
       .hero {
-        min-height: auto;
-        padding: 108px 0 60px;
+        padding: calc(var(--nav-h) + 28px) 0 32px;
+      }
+
+      .hero__cta .btn {
+        padding: 10px 12px;
+        font-size: 0.86rem;
       }
 
       .sec {
         padding: 64px 0;
+      }
+
+      .brands {
+        padding-top: 28px;
       }
 
       .flagship-card__body {
@@ -1215,30 +1200,33 @@
   <header class="nav">
     <div class="wrap nav__in">
       <a href="#top" class="nav__brand" aria-label="IG Spark Centre Home">
-        <img src="assets/igspark-centre-horizontal-primary.svg" alt="IG Spark Centre" style="height:34px;width:auto;">
+        <img class="nav__logo" src="assets/igspark-centre-horizontal-reverse.svg" alt="IG Spark Centre" width="127" height="46">
       </a>
 
-      <nav class="nav__links" aria-label="Primary Navigation">
-        <a href="#brands">Our Brands</a>
-        <a href="#standards">Agency Standards</a>
-        <a href="#concierge">Concierge</a>
+      <nav class="nav__links" aria-label="IG Spark brand switcher">
+        <a class="brand-link brand--sci" href="https://scisparklab.com">SciSpark Lab</a>
+        <a class="brand-link brand--math" href="https://www.mathsparklab.com">MathSpark Lab</a>
+        <a class="brand-link brand--ai" href="https://igsparkai.com">IG Spark AI</a>
       </nav>
 
       <div class="nav__actions">
+        <a class="nav__section" href="#brands">Our Brands</a>
         <a href="#concierge" class="btn btn--glow btn--sm">Contact Us</a>
-        <button class="nav__burger" id="nav-burger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
-          <span></span><span></span><span></span>
-        </button>
       </div>
+      <button class="nav__burger" id="nav-burger" type="button" aria-label="Toggle Menu" aria-expanded="false" aria-controls="mobile-drawer">
+        <span></span><span></span><span></span>
+      </button>
     </div>
   </header>
 
-  <div class="mobile-drawer" id="mobile-drawer">
-    <a href="#brands">Our Brands</a>
-    <a href="#standards">Agency Standards</a>
-    <a href="#concierge">Concierge &amp; Support</a>
-    <a href="#concierge" class="btn btn--glow btn--sm" style="width:fit-content;margin-top:6px;">Contact Us</a>
-  </div>
+  <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+    <a class="brand-link brand--sci" href="https://scisparklab.com">SciSpark Lab</a>
+    <a class="brand-link brand--math" href="https://www.mathsparklab.com">MathSpark Lab</a>
+    <a class="brand-link brand--ai" href="https://igsparkai.com">IG Spark AI</a>
+    <a class="mobile-drawer__section" href="#brands">Our Brands</a>
+    <a class="mobile-drawer__section" href="#standards">Agency Standards</a>
+    <a class="mobile-drawer__section" href="#concierge">Concierge &amp; Support</a>
+  </nav>
 
   <main id="top">
     <section class="hero">
@@ -1247,10 +1235,9 @@
       <div class="hero__grid" aria-hidden="true"></div>
 
       <div class="wrap hero__in">
-        <span class="eyebrow"><span class="eyebrow__dot"></span>IG Spark Centre · Flagship Hub</span>
         <h1>Commercial websites that convert. <br class="hero__br">Cambridge <span class="nb">Years 7–9</span> Science, live now.</h1>
         <p class="hero__sub">
-          IG Spark Centre is the parent hub for two independent divisions. IG Spark AI builds conversion-focused commercial websites and 24/7 enquiry systems for service businesses. SciSpark Lab delivers Cambridge Lower Secondary Science (Years 7–9 · 34 live units · 392 bilingual lessons) live now, with Pearson Edexcel, IGCSE, Primary Science, and MathSpark Lab in preparation. Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel.
+          IG Spark AI builds commercial websites and 24/7 enquiry systems. SciSpark Lab is live and open for trial. MathSpark Lab is in production with a preview available. Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel.
         </p>
         <div class="hero__cta">
           <a href="https://www.igsparkai.com/" target="_blank" rel="noopener noreferrer" class="btn btn--glow">Explore IG Spark AI</a>
@@ -1274,112 +1261,96 @@
       </div>
     </section>
 
-    <section class="sec" id="brands">
+    <div class="sec brands" id="brands">
       <div class="wrap">
-        <div class="sec__head reveal">
-          <span class="sec__tag">Dual-Brand Architecture</span>
-          <h2>Two Focused Divisions, Built for Clarity</h2>
-          <p>Each brand serves a distinct audience with dedicated channels, clear deliverables, and zero overlap.</p>
-        </div>
-
-        <div class="brands-stack">
-          <!-- IG Spark AI -->
-          <article class="flagship-card reveal" id="brand-igspark">
-            <div class="ui-stage" aria-label="IG Spark AI Multi-Device Web Design Showcase">
-              <div class="ui-stage__grid" aria-hidden="true"></div>
-              <span class="media-badge">Concept / Demo Showcase</span>
-
-              <div class="ui-browser">
-                <div class="ui-browser__bar">
-                  <div class="ui-dots"><span></span><span></span><span></span></div>
-                  <div class="ui-url">client-clinic.demo</div>
-                </div>
-                <div class="ui-browser__body">
-                  <div class="ui-hero-box">
-                    <span class="ui-pill">Service Business Funnel</span>
-                    <div class="ui-h">Book Your Consultation in 60 Seconds</div>
-                    <div class="ui-line"></div>
-                    <div class="ui-line ui-line--short"></div>
-                    <span class="ui-cta-mini">Book Appointment →</span>
-                  </div>
-                  <div class="ui-flow">
-                    <div class="ui-flow__step">01. Visitor</div>
-                    <div class="ui-flow__step">02. 24/7 Intake</div>
-                    <div class="ui-flow__step">03. Booked</div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="ui-phone">
-                <div class="ui-phone__notch"></div>
-                <div class="ui-chat-bubble">Hi! Need an after-hours booking? Pick a slot below.</div>
-                <div class="ui-form-card">
-                  <div class="ui-input">Name &amp; Service</div>
-                  <div class="ui-input">Preferred Time</div>
-                  <div class="ui-submit">Confirm Booking</div>
-                </div>
-              </div>
-            </div>
-            <div class="flagship-card__body">
-              <div>
-                <div class="brand-lockup">
-                  <img src="assets/igspark-ai-logo.png" alt="IG Spark AI Logo" class="brand-lockup__icon" width="38" height="38">
-                  <h3 class="brand-lockup__name">IG Spark AI</h3>
-                </div>
-                <p class="flagship-card__desc">
-                  Commercial websites, appointment booking funnels, and 24/7 automated enquiry reception designed for clinics, trades, and local service businesses.
-                </p>
-                <ul class="check-list">
-                  <li>5-page commercial websites &amp; conversion-ready landing pages</li>
-                  <li>Structured booking funnels that capture after-hours enquiries</li>
-                  <li>24/7 front-desk routing so high-ticket leads never slip away</li>
-                </ul>
-                <div class="boundary-note">
-                  Transparency: Industry examples on igsparkai.com are clearly marked as <strong>Concept / Demo Showcase</strong> builds.
-                </div>
-              </div>
+        <section aria-labelledby="platforms-heading">
+          <h2 class="platforms-heading" id="platforms-heading">Education platforms</h2>
+          <div class="platforms">
+            <article class="platform-card brand--sci" id="brand-scispark">
+              <h3 class="brand-lockup__name">SciSpark Lab</h3>
+              <p class="platform-card__status">Live · Open for Trial</p>
+              <p class="platform-card__description">Teacher-guided Cambridge Lower Secondary Science for Years 7–9, with 34 live units and 392 bilingual lessons. Pearson Edexcel, IGCSE and Primary Science are in preparation.</p>
               <div class="card-actions">
-                <a href="https://www.igsparkai.com/" target="_blank" rel="noopener noreferrer" class="btn btn--glow btn--sm">Visit igsparkai.com</a>
-                <a href="https://www.facebook.com/igsparkai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Facebook</a>
-                <a href="https://www.instagram.com/igsparkai/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Instagram</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- SciSpark Lab -->
-          <article class="flagship-card flagship-card--edu reveal" id="brand-scispark">
-            <div class="flagship-card__media">
-              <img src="assets/scispark-lab-hero-16x9.png" alt="SciSpark Lab International Science Education" loading="lazy">
-              <span class="media-badge">Cambridge Years 7–9 · Live</span>
-            </div>
-            <div class="flagship-card__body">
-              <div>
-                <div class="brand-lockup">
-                  <img src="assets/scispark-logo-mark.svg" alt="SciSpark Lab Logo" class="brand-lockup__icon" width="38" height="38">
-                  <h3 class="brand-lockup__name">SciSpark Lab</h3>
-                </div>
-                <p class="flagship-card__desc">
-                  Bilingual unit-by-unit Cambridge Lower Secondary Science (Years 7–9 · 34 live units · 392 bilingual lessons) live now, guided by real teachers — with Pearson Edexcel, IGCSE, Primary Science, and MathSpark Lab in preparation.
-                </p>
-                <ul class="check-list">
-                  <li>Live now: Cambridge Lower Secondary Science (Years 7–9 · 34 units · 392 bilingual lessons)</li>
-                  <li>In preparation: Pearson Edexcel, IGCSE, Primary Science &amp; MathSpark Lab</li>
-                  <li>Human-teacher oversight and structured bilingual textbook-to-unit alignment</li>
-                </ul>
-                <div class="boundary-note">
-                  Independent learning platform; not affiliated with or endorsed by Cambridge or Pearson Edexcel. Curriculum alignment is guided by human teachers with honest learning boundaries — visit scisparklab.com to see currently open units.
-                </div>
-              </div>
-              <div class="card-actions">
-                <a href="https://scisparklab.com" target="_blank" rel="noopener noreferrer" class="btn btn--edu btn--sm" data-cta="scispark">Visit scisparklab.com</a>
+                <a href="https://scisparklab.com" target="_blank" rel="noopener noreferrer" class="btn btn--glow btn--sm" data-cta="scispark">Visit SciSpark Lab</a>
                 <a href="https://www.facebook.com/scisparklab" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Facebook</a>
                 <a href="https://www.instagram.com/scisparklab/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Instagram</a>
               </div>
+            </article>
+
+            <article class="platform-card brand--math" id="brand-mathspark">
+              <h3 class="brand-lockup__name">MathSpark Lab</h3>
+              <p class="platform-card__status">In Production · Preview</p>
+              <p class="platform-card__description">Preview the mathematics learning platform while it is in production. Trial access is not yet available.</p>
+              <div class="card-actions">
+                <a href="https://www.mathsparklab.com" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Preview MathSpark Lab</a>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <article class="flagship-card reveal" id="brand-igspark">
+          <div class="ui-stage" aria-label="IG Spark AI Multi-Device Web Design Showcase">
+            <div class="ui-stage__grid" aria-hidden="true"></div>
+            <span class="media-badge">Concept / Demo Showcase</span>
+
+            <div class="ui-browser">
+              <div class="ui-browser__bar">
+                <div class="ui-dots"><span></span><span></span><span></span></div>
+                <div class="ui-url">client-clinic.demo</div>
+              </div>
+              <div class="ui-browser__body">
+                <div class="ui-hero-box">
+                  <span class="ui-pill">Service Business Funnel</span>
+                  <div class="ui-h">Book Your Consultation in 60 Seconds</div>
+                  <div class="ui-line"></div>
+                  <div class="ui-line ui-line--short"></div>
+                  <span class="ui-cta-mini">Book Appointment →</span>
+                </div>
+                <div class="ui-flow">
+                  <div class="ui-flow__step">01. Visitor</div>
+                  <div class="ui-flow__step">02. 24/7 Intake</div>
+                  <div class="ui-flow__step">03. Booked</div>
+                </div>
+              </div>
             </div>
-          </article>
-        </div>
+
+            <div class="ui-phone">
+              <div class="ui-phone__notch"></div>
+              <div class="ui-chat-bubble">Hi! Need an after-hours booking? Pick a slot below.</div>
+              <div class="ui-form-card">
+                <div class="ui-input">Name &amp; Service</div>
+                <div class="ui-input">Preferred Time</div>
+                <div class="ui-submit">Confirm Booking</div>
+              </div>
+            </div>
+          </div>
+          <div class="flagship-card__body">
+            <div>
+              <div class="brand-lockup">
+                <img src="assets/igspark-ai-logo.png" alt="IG Spark AI Logo" class="brand-lockup__icon" width="38" height="38">
+                <h2 class="brand-lockup__name">IG Spark AI</h2>
+              </div>
+              <p class="flagship-card__desc">
+                Commercial websites, appointment booking funnels, and 24/7 automated enquiry reception designed for clinics, trades, and local service businesses.
+              </p>
+              <ul class="check-list">
+                <li>5-page commercial websites &amp; conversion-ready landing pages</li>
+                <li>Structured booking funnels that capture after-hours enquiries</li>
+                <li>24/7 front-desk routing so high-ticket leads never slip away</li>
+              </ul>
+              <div class="boundary-note">
+                Transparency: Industry examples on igsparkai.com are clearly marked as <strong>Concept / Demo Showcase</strong> builds.
+              </div>
+            </div>
+            <div class="card-actions">
+              <a href="https://www.igsparkai.com/" target="_blank" rel="noopener noreferrer" class="btn btn--glow btn--sm">Visit igsparkai.com</a>
+              <a href="https://www.facebook.com/igsparkai" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Facebook</a>
+              <a href="https://www.instagram.com/igsparkai/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">Instagram</a>
+            </div>
+          </div>
+        </article>
       </div>
-    </section>
+    </div>
 
     <section class="sec credibility" id="standards">
       <div class="wrap cred-grid">
@@ -1461,7 +1432,7 @@
       <div class="footer__in">
         <div class="footer__brand">
           <img src="assets/igspark-centre-horizontal-reverse.svg" alt="IG Spark Centre" style="height:30px;width:auto;">
-          <span>IG Spark AI &amp; SciSpark Lab · Official Parent Hub</span>
+          <span>IG Spark AI · SciSpark Lab · MathSpark Lab</span>
         </div>
         <address class="footer__contact" aria-label="Official contact channels">
           <a href="tel:+601128749157">+60 11-2874 9157</a>
@@ -1481,16 +1452,28 @@
       var burger = document.getElementById("nav-burger");
       var drawer = document.getElementById("mobile-drawer");
       if (burger && drawer) {
+        function closeDrawer() {
+          drawer.classList.remove("is-open");
+          burger.setAttribute("aria-expanded", "false");
+        }
         burger.addEventListener("click", function () {
-          var open = drawer.classList.toggle("is-open");
-          burger.setAttribute("aria-expanded", open ? "true" : "false");
+          if (drawer.classList.contains("is-open")) {
+            closeDrawer();
+          } else {
+            drawer.classList.add("is-open");
+            burger.setAttribute("aria-expanded", "true");
+          }
         });
         drawer.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            drawer.classList.remove("is-open");
-            burger.setAttribute("aria-expanded", "false");
-          });
+          link.addEventListener("click", closeDrawer);
         });
+        document.addEventListener("keydown", function (event) {
+          if (event.key === "Escape" && drawer.classList.contains("is-open")) {
+            closeDrawer();
+            burger.focus();
+          }
+        });
+        window.matchMedia("(max-width: 767px)").addEventListener("change", closeDrawer);
       }
 
       var els = document.querySelectorAll(".reveal");
